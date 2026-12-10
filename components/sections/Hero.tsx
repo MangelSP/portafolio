@@ -204,7 +204,7 @@ function CVDownloadButton({ l }: { l: (s: { en: string; es: string }) => string 
             className="absolute left-0 top-full mt-2 w-56 rounded-xl border border-[var(--card-border)] bg-[var(--card-bg)] shadow-xl z-50 overflow-hidden"
           >
             <a
-              href="/Miguel Angel Sanchez Peralta Resume.docx"
+              href="/Miguel Angel Sanchez Peralta Resume.pdf"
               download
               onClick={() => setOpen(false)}
               className="flex items-center gap-3 px-4 py-3 text-sm text-[var(--text)] hover:bg-[var(--bg-secondary)] transition-colors"
@@ -212,7 +212,7 @@ function CVDownloadButton({ l }: { l: (s: { en: string; es: string }) => string 
               <span className="text-lg">🇺🇸</span>
               <div>
                 <p className="font-medium">Resume</p>
-                <p className="text-xs text-[var(--text-muted)]">English · .docx</p>
+                <p className="text-xs text-[var(--text-muted)]">English · PDF</p>
               </div>
             </a>
             <div className="h-px bg-[var(--border)]" />

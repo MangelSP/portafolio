@@ -54,7 +54,7 @@ export function ContactSlide() {
 
         <motion.a
           {...fade(0.75)}
-          href="/Miguel Angel Sanchez Peralta Resume.docx" download
+          href="/Miguel Angel Sanchez Peralta Resume.pdf" download
           className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#8b5cf6] text-white text-sm font-semibold hover:bg-[#7c3aed] transition-colors shadow-[0_0_20px_rgba(139,92,246,0.3)]"
         >
           <Download size={15} />

@@ -2,13 +2,13 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Server, Monitor, Smartphone } from 'lucide-react'
+import { Server, Monitor, Smartphone, Bot } from 'lucide-react'
 import { useL } from '@/lib/usePortfolioLocale'
 import { config } from '@/data/portfolioConfig'
 import Tag from '@/components/ui/Tag'
 import Card from '@/components/ui/Card'
 
-const iconMap = { server: Server, monitor: Monitor, smartphone: Smartphone } as const
+const iconMap = { server: Server, monitor: Monitor, smartphone: Smartphone, bot: Bot } as const
 
 export default function Expertise() {
   const l = useL()

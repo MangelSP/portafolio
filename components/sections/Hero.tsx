@@ -217,7 +217,7 @@ function CVDownloadButton({ l }: { l: (s: { en: string; es: string }) => string 
             </a>
             <div className="h-px bg-[var(--border)]" />
             <a
-              href="/Miguel Angel Sanchez Peralta CV.docx"
+              href="/Miguel Angel Sanchez Peralta CV.pdf"
               download
               onClick={() => setOpen(false)}
               className="flex items-center gap-3 px-4 py-3 text-sm text-[var(--text)] hover:bg-[var(--bg-secondary)] transition-colors"
@@ -225,7 +225,7 @@ function CVDownloadButton({ l }: { l: (s: { en: string; es: string }) => string 
               <span className="text-lg">🇪🇸</span>
               <div>
                 <p className="font-medium">Currículum</p>
-                <p className="text-xs text-[var(--text-muted)]">Español · .docx</p>
+                <p className="text-xs text-[var(--text-muted)]">Español · PDF</p>
               </div>
             </a>
           </motion.div>

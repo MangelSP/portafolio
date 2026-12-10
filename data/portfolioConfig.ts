@@ -31,8 +31,8 @@ export const config = {
       es: 'Ingeniero Full-Stack Senior & Arquitecto',
     } as LocalizedString,
     bio: {
-      en: 'Engineer with 6+ years of experience in .NET, specialized in microservices design, cloud solutions on Azure, and scalable backend development. Skilled in React, Next.js, NestJS, and Flutter.',
-      es: 'Ingeniero con más de 6 años de experiencia en .NET, especializado en diseño de microservicios, soluciones en la nube con Azure y desarrollo backend escalable. Hábil en React, Next.js, NestJS y Flutter.',
+      en: 'Software engineer since 2017, specialized in .NET, microservices and cloud solutions on Azure, with full-stack work in React, Next.js, Angular, NestJS and Flutter. Founder of CoreWave Solutions Tech, where I design, build and run SaaS platforms, mobile apps, games and AI agents — from architecture to App Store and Google Play.',
+      es: 'Ingeniero de software desde 2017, especializado en .NET, microservicios y soluciones en la nube con Azure, con trabajo full-stack en React, Next.js, Angular, NestJS y Flutter. Fundador de CoreWave Solutions Tech, donde diseño, construyo y opero plataformas SaaS, apps móviles, juegos y agentes de IA, desde la arquitectura hasta App Store y Google Play.',
     } as LocalizedString,
     location: 'República Dominicana',
     avatar: '/avatar.png',
@@ -46,6 +46,15 @@ export const config = {
   },
 
   expertise: [
+    {
+      category: { en: 'AI, Agents & Orchestration', es: 'IA, Agentes y Orquestación' } as LocalizedString,
+      icon: 'bot' as const,
+      description: {
+        en: 'AI agents with tools and MCP servers, multi-model orchestration, RAG, and agent-driven development workflows in production products.',
+        es: 'Agentes de IA con herramientas y servidores MCP, orquestación de varios modelos, RAG y desarrollo con agentes de código en productos en producción.',
+      } as LocalizedString,
+      skills: ['Claude', 'DeepSeek', 'Ollama', 'MCP', 'Multi-agent workflows', 'RAG (pgvector)', 'n8n', 'Claude Code', 'Cursor'],
+    },
     {
       category: { en: 'Backend & Architecture', es: 'Backend & Arquitectura' } as LocalizedString,
       icon: 'server' as const,
@@ -76,6 +85,881 @@ export const config = {
   ],
 
   projects: [
+    {
+      "id": "corewave-pos",
+      "title": "CoreWave POS",
+      "description": {
+        "en": "Multi-tenant point of sale for Dominican retail: NCF invoicing, multi-warehouse inventory, cash closing and double-entry accounting, on web and mobile.",
+        "es": "Punto de venta multiempresa para el comercio dominicano: facturación con NCF, inventario multialmacén, cuadre de caja y contabilidad de partida doble, en web y móvil."
+      },
+      "longDescription": {
+        "en": "A SaaS point of sale where every sale flows into the books automatically. Each company turns modules on and off from a super-admin back office (accounting, purchasing, suppliers, fiscal invoicing, gift cards, reports). 77 data models, 271 endpoints, 120 permissions and 306 tests, with a Flutter app that sells offline.",
+        "es": "Un punto de venta SaaS donde cada venta llega sola a la contabilidad. Cada empresa enciende y apaga módulos desde un backoffice de superadministrador (contabilidad, compras, proveedores, facturación fiscal, tarjetas de regalo, reportes). 77 modelos de datos, 271 endpoints, 120 permisos y 306 pruebas, con una app Flutter que vende sin conexión."
+      },
+      "image": "/projects/corewave/pos/1.jpg",
+      "placeholderGradient": "from-blue-600 to-sky-400",
+      "heroGradient": "from-blue-700 via-blue-500 to-sky-400",
+      "tags": [
+        "NestJS",
+        "Next.js",
+        "Flutter",
+        "PostgreSQL",
+        "Redis",
+        "Prisma",
+        "Better Auth"
+      ],
+      "category": "web" as const,
+      "url": "https://portal-apps.corewavesolutionstech.lat/proyectos/pos",
+      "features": [
+        {
+          "icon": "🧾",
+          "title": {
+            "en": "NCF invoicing",
+            "es": "Facturación con NCF"
+          },
+          "desc": {
+            "en": "Dominican fiscal receipts and tax handling.",
+            "es": "Comprobantes fiscales dominicanos e impuestos."
+          }
+        },
+        {
+          "icon": "📦",
+          "title": {
+            "en": "Multi-warehouse inventory",
+            "es": "Inventario multialmacén"
+          },
+          "desc": {
+            "en": "Variants, transfers and low-stock alerts.",
+            "es": "Variantes, transferencias y alertas de bajo stock."
+          }
+        },
+        {
+          "icon": "📒",
+          "title": {
+            "en": "Double-entry accounting",
+            "es": "Contabilidad de partida doble"
+          },
+          "desc": {
+            "en": "Every sale and purchase posts its journal entries.",
+            "es": "Cada venta y compra genera sus asientos."
+          }
+        },
+        {
+          "icon": "🏢",
+          "title": {
+            "en": "Multi-tenant SaaS",
+            "es": "SaaS multiempresa"
+          },
+          "desc": {
+            "en": "Per-company modules, plans and role permissions.",
+            "es": "Módulos, planes y permisos por empresa."
+          }
+        }
+      ],
+      "stack": [
+        {
+          "layer": {
+            "en": "Backend",
+            "es": "Backend"
+          },
+          "techs": [
+            "NestJS",
+            "Prisma",
+            "PostgreSQL",
+            "Redis",
+            "Better Auth"
+          ]
+        },
+        {
+          "layer": {
+            "en": "Frontend",
+            "es": "Frontend"
+          },
+          "techs": [
+            "Next.js",
+            "Tailwind CSS"
+          ]
+        },
+        {
+          "layer": {
+            "en": "Mobile",
+            "es": "Móvil"
+          },
+          "techs": [
+            "Flutter"
+          ]
+        }
+      ],
+      "screenshots": [
+        "/projects/corewave/pos/1.jpg",
+        "/projects/corewave/pos/2.jpg"
+      ]
+    },
+    {
+      "id": "trackigo",
+      "title": "TrackiGo",
+      "description": {
+        "en": "School-transport SaaS: live bus GPS, boarding and drop-off logs, family alerts and monthly billing with NCF.",
+        "es": "SaaS de transporte escolar: GPS del autobús en vivo, registro de subida y bajada, avisos a las familias y cobro mensual con NCF."
+      },
+      "longDescription": {
+        "en": "The driver shares the bus position and logs who gets on and off; families see where it is and pay from their phone; the transport company manages fleet, routes, staff and invoicing from the web. Self-service sign-up with plans in RD$ and its own routing engine.",
+        "es": "El chofer comparte la posición del autobús y registra quién sube y baja; las familias ven dónde viene y pagan desde el teléfono; la empresa de transporte gestiona flota, rutas, personal y facturación desde la web. Registro autoservicio con planes en RD$ y motor de rutas propio."
+      },
+      "image": "/projects/corewave/trackigo/web.jpg",
+      "placeholderGradient": "from-sky-500 to-blue-600",
+      "heroGradient": "from-sky-600 via-blue-500 to-indigo-500",
+      "tags": [
+        "NestJS",
+        "Next.js",
+        "Flutter",
+        "PostgreSQL",
+        "RabbitMQ",
+        "OSRM",
+        "Real-time"
+      ],
+      "category": "web" as const,
+      "url": "https://trackigo-web.corewavesolutionstech.lat",
+      "features": [
+        {
+          "icon": "🚌",
+          "title": {
+            "en": "Live GPS",
+            "es": "GPS en vivo"
+          },
+          "desc": {
+            "en": "Bus position in real time during the driver's shift.",
+            "es": "Posición del autobús en tiempo real durante la jornada."
+          }
+        },
+        {
+          "icon": "✅",
+          "title": {
+            "en": "Boarding log",
+            "es": "Registro de abordaje"
+          },
+          "desc": {
+            "en": "Alerts when each student gets on and off.",
+            "es": "Aviso cuando cada estudiante sube y baja."
+          }
+        },
+        {
+          "icon": "💳",
+          "title": {
+            "en": "Billing",
+            "es": "Cobros"
+          },
+          "desc": {
+            "en": "Monthly fees and receipts with NCF and ITBIS.",
+            "es": "Mensualidades y recibos con NCF e ITBIS."
+          }
+        }
+      ],
+      "stack": [
+        {
+          "layer": {
+            "en": "Backend",
+            "es": "Backend"
+          },
+          "techs": [
+            "NestJS",
+            "Prisma",
+            "PostgreSQL",
+            "Redis",
+            "RabbitMQ",
+            "OSRM"
+          ]
+        },
+        {
+          "layer": {
+            "en": "Frontend",
+            "es": "Frontend"
+          },
+          "techs": [
+            "Next.js",
+            "HeroUI"
+          ]
+        },
+        {
+          "layer": {
+            "en": "Mobile",
+            "es": "Móvil"
+          },
+          "techs": [
+            "Flutter",
+            "Riverpod"
+          ]
+        }
+      ],
+      "screenshots": [
+        "/projects/corewave/trackigo/web.jpg",
+        "/projects/corewave/trackigo/1.jpg",
+        "/projects/corewave/trackigo/2.jpg",
+        "/projects/corewave/trackigo/3.jpg"
+      ]
+    },
+    {
+      "id": "corewave-wa",
+      "title": "CoreWave WA",
+      "description": {
+        "en": "WhatsApp for teams: shared multi-agent inbox, chatbots and AI assistants, sales funnels, campaigns, public API, webhooks and an MCP server.",
+        "es": "WhatsApp para equipos: bandeja multiagente, chatbots y asistentes de IA, embudos de venta, campañas, API pública, webhooks y servidor MCP."
+      },
+      "longDescription": {
+        "en": "Connect a WhatsApp line by QR or Meta's official API, share conversations among agents and automate with chatbots and AI. Funnels, campaigns with delivery tracking, response-time reports, n8n automations and an MCP server so other AI agents can operate the platform. Plans from $20/month.",
+        "es": "Conecta una línea de WhatsApp por QR o con la API oficial de Meta, comparte las conversaciones entre agentes y automatiza con chatbots e IA. Embudos, campañas con seguimiento de entregas, reportes de tiempos de respuesta, automatizaciones con n8n y un servidor MCP para que otros agentes de IA operen la plataforma. Planes desde $20/mes."
+      },
+      "image": "/projects/corewave/wa/dashboard.jpg",
+      "placeholderGradient": "from-emerald-500 to-teal-500",
+      "heroGradient": "from-emerald-600 via-teal-500 to-cyan-500",
+      "tags": [
+        "NestJS",
+        "Next.js",
+        "Flutter",
+        "PostgreSQL",
+        "WhatsApp API",
+        "MCP",
+        "n8n"
+      ],
+      "category": "web" as const,
+      "url": "https://wa.corewavesolutionstech.lat",
+      "features": [
+        {
+          "icon": "💬",
+          "title": {
+            "en": "Multi-agent inbox",
+            "es": "Bandeja multiagente"
+          },
+          "desc": {
+            "en": "Assign, answer and transfer chats as a team.",
+            "es": "Asigna, responde y transfiere chats en equipo."
+          }
+        },
+        {
+          "icon": "🤖",
+          "title": {
+            "en": "Chatbots & AI",
+            "es": "Chatbots e IA"
+          },
+          "desc": {
+            "en": "Automated flows that hand off to a human when needed.",
+            "es": "Flujos automáticos que pasan a una persona cuando hace falta."
+          }
+        },
+        {
+          "icon": "🔌",
+          "title": {
+            "en": "API, webhooks & MCP",
+            "es": "API, webhooks y MCP"
+          },
+          "desc": {
+            "en": "Integrate other systems and AI agents.",
+            "es": "Integra otros sistemas y agentes de IA."
+          }
+        }
+      ],
+      "stack": [
+        {
+          "layer": {
+            "en": "Backend",
+            "es": "Backend"
+          },
+          "techs": [
+            "NestJS",
+            "Prisma",
+            "Bun",
+            "PostgreSQL"
+          ]
+        },
+        {
+          "layer": {
+            "en": "Frontend",
+            "es": "Frontend"
+          },
+          "techs": [
+            "Next.js"
+          ]
+        },
+        {
+          "layer": {
+            "en": "Mobile",
+            "es": "Móvil"
+          },
+          "techs": [
+            "Flutter"
+          ]
+        },
+        {
+          "layer": {
+            "en": "Integrations",
+            "es": "Integraciones"
+          },
+          "techs": [
+            "WhatsApp Cloud API",
+            "MCP",
+            "n8n",
+            "FCM"
+          ]
+        }
+      ],
+      "screenshots": [
+        "/projects/corewave/wa/dashboard.jpg",
+        "/projects/corewave/wa/bandeja.jpg"
+      ]
+    },
+    {
+      "id": "corewave-ai",
+      "title": "CoreWave AI — Agents & Orchestration",
+      "description": {
+        "en": "AI agents running in production: a site assistant grounded in real data, an AI quoting agent with a deterministic pricing engine, and multi-model orchestration.",
+        "es": "Agentes de IA en producción: un asistente web que responde solo con datos reales, un agente cotizador con motor de precios determinista y orquestación de varios modelos."
+      },
+      "longDescription": {
+        "en": "Wave, the CoreWave site assistant, answers about products and experience using only the catalog and CV. The quoting agent interviews the client, extracts a structured spec and hands it to a deterministic engine that prices it. Plus WhatsApp chatbots with an MCP server, a grounded transit assistant in Rutas RD, a shell that orchestrates Claude, DeepSeek and local models with roles and cost tracking, a shared classifier and a RAG service on pgvector.",
+        "es": "Wave, el asistente del sitio de CoreWave, responde sobre productos y experiencia usando solo el catálogo y el CV. El agente cotizador entrevista al cliente, extrae un alcance estructurado y lo pasa a un motor determinista que calcula el precio. Además: chatbots de WhatsApp con servidor MCP, un asistente de transporte con datos verificados en Rutas RD, una terminal que orquesta Claude, DeepSeek y modelos locales con roles y control de costos, un clasificador compartido y un servicio RAG sobre pgvector."
+      },
+      "image": "/projects/corewave/ia/1.jpg",
+      "placeholderGradient": "from-violet-600 to-fuchsia-500",
+      "heroGradient": "from-violet-700 via-purple-500 to-fuchsia-500",
+      "tags": [
+        "AI Agents",
+        "MCP",
+        "DeepSeek",
+        "Claude",
+        "Ollama",
+        "RAG",
+        "pgvector",
+        "n8n"
+      ],
+      "category": "architecture" as const,
+      "url": "https://portal-apps.corewavesolutionstech.lat",
+      "features": [
+        {
+          "icon": "✨",
+          "title": {
+            "en": "Grounded assistant",
+            "es": "Asistente con datos reales"
+          },
+          "desc": {
+            "en": "Answers only from the catalog and CV, with rate limits.",
+            "es": "Responde solo con el catálogo y el CV, con límites de uso."
+          }
+        },
+        {
+          "icon": "🧮",
+          "title": {
+            "en": "AI + deterministic pricing",
+            "es": "IA + precios deterministas"
+          },
+          "desc": {
+            "en": "The model extracts facts; code computes the price.",
+            "es": "El modelo extrae los hechos; el código calcula el precio."
+          }
+        },
+        {
+          "icon": "🎛️",
+          "title": {
+            "en": "Multi-model orchestration",
+            "es": "Orquestación multimodelo"
+          },
+          "desc": {
+            "en": "Roles, routing and cost tracking across providers.",
+            "es": "Roles, enrutamiento y control de costos entre proveedores."
+          }
+        }
+      ],
+      "stack": [
+        {
+          "layer": {
+            "en": "Models",
+            "es": "Modelos"
+          },
+          "techs": [
+            "Claude",
+            "DeepSeek",
+            "Ollama"
+          ]
+        },
+        {
+          "layer": {
+            "en": "Agents",
+            "es": "Agentes"
+          },
+          "techs": [
+            "MCP",
+            "Tool use",
+            "Multi-agent"
+          ]
+        },
+        {
+          "layer": {
+            "en": "Data",
+            "es": "Datos"
+          },
+          "techs": [
+            "PostgreSQL",
+            "pgvector",
+            "RAG"
+          ]
+        },
+        {
+          "layer": {
+            "en": "Automation",
+            "es": "Automatización"
+          },
+          "techs": [
+            "n8n",
+            "Webhooks",
+            "Queues"
+          ]
+        }
+      ],
+      "screenshots": [
+        "/projects/corewave/ia/1.jpg"
+      ]
+    },
+    {
+      "id": "rutas-rd",
+      "title": "Rutas RD",
+      "description": {
+        "en": "Public transport for the Dominican Republic: conchos, guaguas, OMSA, Metro and cable car on one map, with A→B planning, community fares and a grounded assistant.",
+        "es": "Transporte público dominicano: conchos, guaguas, OMSA, Metro y teleférico en un mapa, con planificador de A a B, tarifas de la comunidad y un asistente con datos reales."
+      },
+      "longDescription": {
+        "en": "A transit guide built on PostGIS and Valhalla routing with its own map plugin. Riders plan trips, report fares and incidents, receive safety alerts and ask an assistant that only answers from verified route data. In public TestFlight beta and Google Play closed testing.",
+        "es": "Una guía de transporte sobre PostGIS y enrutamiento con Valhalla, con su propio plugin de mapas. Los usuarios planifican viajes, reportan tarifas e incidentes, reciben alertas de seguridad y preguntan a un asistente que solo responde con datos verificados de las rutas. En beta pública de TestFlight y prueba cerrada de Google Play."
+      },
+      "image": "/projects/corewave/rutas-rd/1.jpg",
+      "placeholderGradient": "from-indigo-600 to-cyan-400",
+      "heroGradient": "from-indigo-700 via-blue-500 to-cyan-400",
+      "tags": [
+        "Flutter",
+        "NestJS",
+        "PostGIS",
+        "Valhalla",
+        "Redis",
+        "Next.js"
+      ],
+      "category": "mobile" as const,
+      "url": "https://rutas.corewavesolutionstech.lat",
+      "features": [
+        {
+          "icon": "🗺️",
+          "title": {
+            "en": "Trip planner",
+            "es": "Planificador de viaje"
+          },
+          "desc": {
+            "en": "Route combinations with time and fares.",
+            "es": "Combinaciones de rutas con tiempo y tarifa."
+          }
+        },
+        {
+          "icon": "👥",
+          "title": {
+            "en": "Community",
+            "es": "Comunidad"
+          },
+          "desc": {
+            "en": "Riders keep fares and changes up to date.",
+            "es": "Los usuarios mantienen tarifas y cambios al día."
+          }
+        },
+        {
+          "icon": "🛡️",
+          "title": {
+            "en": "Safety alerts",
+            "es": "Alertas de seguridad"
+          },
+          "desc": {
+            "en": "Incidents on the map with history.",
+            "es": "Incidentes en el mapa con historial."
+          }
+        }
+      ],
+      "stack": [
+        {
+          "layer": {
+            "en": "Mobile",
+            "es": "Móvil"
+          },
+          "techs": [
+            "Flutter",
+            "MapKit JS"
+          ]
+        },
+        {
+          "layer": {
+            "en": "Backend",
+            "es": "Backend"
+          },
+          "techs": [
+            "NestJS",
+            "PostGIS",
+            "Redis",
+            "Valhalla"
+          ]
+        },
+        {
+          "layer": {
+            "en": "Admin",
+            "es": "Admin"
+          },
+          "techs": [
+            "Next.js"
+          ]
+        }
+      ],
+      "screenshots": [
+        "/projects/corewave/rutas-rd/1.jpg"
+      ]
+    },
+    {
+      "id": "domikapikua",
+      "title": "DomiKapikua",
+      "description": {
+        "en": "Dominican domino game on 5 platforms: bots, local network and online play with friends, invitations and voice chat.",
+        "es": "Dominó dominicano en 5 plataformas: bots, red local y partidas online con amigos, invitaciones y chat de voz."
+      },
+      "longDescription": {
+        "en": "Full Dominican rules (pairs, capicúa, pass and lock), adjustable bots, LAN and online matches backed by an Orleans server, a cosmetics store and ads. Published on the App Store and Google Play and available for macOS, Windows and Linux.",
+        "es": "Reglas dominicanas completas (parejas, capicúa, paso y tranque), bots con nivel ajustable, partidas en red local y online sobre un servidor Orleans, tienda de cosméticos y anuncios. Publicado en App Store y Google Play y disponible para macOS, Windows y Linux."
+      },
+      "image": "/projects/corewave/domikapikua/1.jpg",
+      "placeholderGradient": "from-amber-500 to-red-500",
+      "heroGradient": "from-amber-600 via-orange-500 to-red-500",
+      "tags": [
+        "Godot",
+        "C#",
+        ".NET 8",
+        "Orleans",
+        "AdMob"
+      ],
+      "category": "mobile" as const,
+      "url": "https://domikapikua.vercel.app",
+      "appStore": "https://apps.apple.com/us/app/domikapikua/id6793715467",
+      "playStore": "https://play.google.com/store/apps/details?id=com.corewaresolutions.DomiKapicua",
+      "features": [
+        {
+          "icon": "🤖",
+          "title": {
+            "en": "Bots",
+            "es": "Bots"
+          },
+          "desc": {
+            "en": "Adjustable difficulty.",
+            "es": "Dificultad ajustable."
+          }
+        },
+        {
+          "icon": "🌐",
+          "title": {
+            "en": "Online & LAN",
+            "es": "Online y red local"
+          },
+          "desc": {
+            "en": "Play with friends anywhere.",
+            "es": "Juega con amigos donde sea."
+          }
+        },
+        {
+          "icon": "🎙️",
+          "title": {
+            "en": "Voice chat",
+            "es": "Chat de voz"
+          },
+          "desc": {
+            "en": "Talk during the match.",
+            "es": "Habla durante la partida."
+          }
+        }
+      ],
+      "stack": [
+        {
+          "layer": {
+            "en": "Game",
+            "es": "Juego"
+          },
+          "techs": [
+            "Godot 4 (C#)",
+            ".NET 8"
+          ]
+        },
+        {
+          "layer": {
+            "en": "Server",
+            "es": "Servidor"
+          },
+          "techs": [
+            "ASP.NET Core",
+            "Orleans",
+            "Railway"
+          ]
+        }
+      ],
+      "screenshots": [
+        "/projects/corewave/domikapikua/1.jpg",
+        "/projects/corewave/domikapikua/2.jpg",
+        "/projects/corewave/domikapikua/3.jpg",
+        "/projects/corewave/domikapikua/4.jpg"
+      ]
+    },
+    {
+      "id": "mahjong-quisqueya",
+      "title": "Mahjong Quisqueya",
+      "description": {
+        "en": "3D mahjong solitaire with Dominican-themed tiles and online duels with a ranking.",
+        "es": "Mahjong solitario en 3D con fichas de temática dominicana y duelos en línea con ranking."
+      },
+      "longDescription": {
+        "en": "Classic mahjong solitaire rebuilt in 3D with tiles inspired by Dominican culture — tambora, maracas, cacao, coffee, mango and carnival masks — plus a duel mode with an online ranking on a Nakama server. Live on the App Store; Google Play in closed testing.",
+        "es": "El mahjong solitario clásico rehecho en 3D con fichas inspiradas en la cultura dominicana —tambora, maracas, cacao, café, mango y caretas— y un modo duelo con ranking en línea sobre un servidor Nakama. Disponible en App Store; Google Play en prueba cerrada."
+      },
+      "image": "/projects/corewave/mahjong/1.jpg",
+      "placeholderGradient": "from-rose-500 to-amber-400",
+      "heroGradient": "from-rose-600 via-orange-500 to-amber-400",
+      "tags": [
+        "Godot",
+        "GDScript",
+        "Blender",
+        "Nakama",
+        "AdMob"
+      ],
+      "category": "mobile" as const,
+      "url": "https://apps.apple.com/us/app/mahjong-quisqueya/id6838073734",
+      "appStore": "https://apps.apple.com/us/app/mahjong-quisqueya/id6838073734",
+      "features": [
+        {
+          "icon": "🀄",
+          "title": {
+            "en": "Dominican tiles",
+            "es": "Fichas dominicanas"
+          },
+          "desc": {
+            "en": "Original art with local identity.",
+            "es": "Arte original con identidad local."
+          }
+        },
+        {
+          "icon": "⚔️",
+          "title": {
+            "en": "Online duels",
+            "es": "Duelos en línea"
+          },
+          "desc": {
+            "en": "Ranked matches against other players.",
+            "es": "Partidas con ranking contra otros jugadores."
+          }
+        }
+      ],
+      "stack": [
+        {
+          "layer": {
+            "en": "Game",
+            "es": "Juego"
+          },
+          "techs": [
+            "Godot 4",
+            "GDScript",
+            "Blender"
+          ]
+        },
+        {
+          "layer": {
+            "en": "Server",
+            "es": "Servidor"
+          },
+          "techs": [
+            "Nakama",
+            "Coolify"
+          ]
+        }
+      ],
+      "screenshots": [
+        "/projects/corewave/mahjong/1.jpg",
+        "/projects/corewave/mahjong/2.jpg",
+        "/projects/corewave/mahjong/3.jpg",
+        "/projects/corewave/mahjong/4.jpg"
+      ]
+    },
+    {
+      "id": "atletra",
+      "title": "Atletra",
+      "description": {
+        "en": "Fitness platform with an AI coach, camera form analysis, GPS routes, nutrition and sleep tracking, a trainer panel and an Apple Watch app.",
+        "es": "Plataforma de fitness con coach de IA, análisis de técnica por cámara, rutas GPS, nutrición y sueño, panel para entrenadores y app para Apple Watch."
+      },
+      "longDescription": {
+        "en": "A mobile app and web dashboard for athletes and coaches: workouts, GPS routes with live telemetry, nutrition, cycle and sleep tracking, an AI coach and camera-based form analysis. Coaches manage clients, plans and progress. In development.",
+        "es": "App móvil y panel web para atletas y entrenadores: entrenamientos, rutas GPS con telemetría en vivo, nutrición, ciclo y sueño, un coach de IA y análisis de técnica por cámara. Los entrenadores gestionan clientes, planes y progreso. En desarrollo."
+      },
+      "image": "/projects/corewave/atletra/1.jpg",
+      "placeholderGradient": "from-purple-600 to-indigo-500",
+      "heroGradient": "from-purple-700 via-indigo-600 to-blue-500",
+      "tags": [
+        "Flutter",
+        "NestJS",
+        "PostGIS",
+        "Next.js",
+        "AI",
+        "watchOS"
+      ],
+      "category": "mobile" as const,
+      "url": "https://gym.corewavesolutionstech.lat",
+      "features": [
+        {
+          "icon": "🧠",
+          "title": {
+            "en": "AI coach",
+            "es": "Coach de IA"
+          },
+          "desc": {
+            "en": "Recommendations from your own data.",
+            "es": "Recomendaciones a partir de tus datos."
+          }
+        },
+        {
+          "icon": "📍",
+          "title": {
+            "en": "GPS telemetry",
+            "es": "Telemetría GPS"
+          },
+          "desc": {
+            "en": "Live routes over WebSockets.",
+            "es": "Rutas en vivo por WebSockets."
+          }
+        },
+        {
+          "icon": "⌚",
+          "title": {
+            "en": "Apple Watch",
+            "es": "Apple Watch"
+          },
+          "desc": {
+            "en": "Workouts from the wrist and widgets.",
+            "es": "Entrenamientos desde la muñeca y widgets."
+          }
+        }
+      ],
+      "stack": [
+        {
+          "layer": {
+            "en": "Mobile",
+            "es": "Móvil"
+          },
+          "techs": [
+            "Flutter",
+            "watchOS"
+          ]
+        },
+        {
+          "layer": {
+            "en": "Backend",
+            "es": "Backend"
+          },
+          "techs": [
+            "NestJS",
+            "PostGIS",
+            "Redis",
+            "MinIO"
+          ]
+        },
+        {
+          "layer": {
+            "en": "Dashboard",
+            "es": "Panel"
+          },
+          "techs": [
+            "Next.js"
+          ]
+        }
+      ],
+      "screenshots": [
+        "/projects/corewave/atletra/1.jpg"
+      ]
+    },
+    {
+      "id": "taller-corewave",
+      "title": "Taller CoreWave",
+      "description": {
+        "en": "3D automotive mechanics simulator in the browser, based on a real service manual, with guided practice and a teacher room.",
+        "es": "Simulador 3D de mecánica automotriz en el navegador, basado en un manual de servicio real, con prácticas guiadas y sala del maestro."
+      },
+      "longDescription": {
+        "en": "A Honda Civic EK (1996–2000) you can take apart piece by piece in 3D. Students follow guided procedures and keep their progress; teachers create faults and review results. Open beta on the web.",
+        "es": "Un Honda Civic EK (1996–2000) que se desarma pieza por pieza en 3D. Los estudiantes siguen procedimientos guiados y guardan su progreso; los maestros provocan fallas y revisan resultados. Beta abierta en la web."
+      },
+      "image": "/projects/corewave/taller/1.jpg",
+      "placeholderGradient": "from-slate-600 to-blue-500",
+      "heroGradient": "from-slate-700 via-blue-600 to-sky-500",
+      "tags": [
+        "Three.js",
+        "NestJS",
+        "Prisma",
+        "PostgreSQL",
+        "Blender"
+      ],
+      "category": "web" as const,
+      "url": "https://taller-juan.corewavesolutionstech.lat",
+      "features": [
+        {
+          "icon": "🚗",
+          "title": {
+            "en": "3D vehicle",
+            "es": "Vehículo 3D"
+          },
+          "desc": {
+            "en": "Systems and parts with real specs.",
+            "es": "Sistemas y piezas con datos reales."
+          }
+        },
+        {
+          "icon": "🧑‍🏫",
+          "title": {
+            "en": "Teacher room",
+            "es": "Sala del maestro"
+          },
+          "desc": {
+            "en": "Assign faults and review results.",
+            "es": "Asigna fallas y revisa resultados."
+          }
+        }
+      ],
+      "stack": [
+        {
+          "layer": {
+            "en": "Frontend",
+            "es": "Frontend"
+          },
+          "techs": [
+            "Three.js"
+          ]
+        },
+        {
+          "layer": {
+            "en": "Backend",
+            "es": "Backend"
+          },
+          "techs": [
+            "NestJS",
+            "Prisma",
+            "PostgreSQL"
+          ]
+        },
+        {
+          "layer": {
+            "en": "3D",
+            "es": "3D"
+          },
+          "techs": [
+            "Blender"
+          ]
+        }
+      ],
+      "screenshots": [
+        "/projects/corewave/taller/1.jpg"
+      ]
+    },
     {
       id: 'travel-rd',
       title: 'Xplora Travel',
@@ -588,6 +1472,17 @@ export const config = {
 
   experience: [
     {
+      role: { en: 'Founder & Lead Engineer', es: 'Fundador e ingeniero principal' } as LocalizedString,
+      company: 'CoreWave Solutions Tech',
+      period: '2025 – Present',
+      location: 'República Dominicana',
+      description: {
+        en: 'Founded a software studio that builds and operates its own products: a multi-tenant point of sale with accounting (CoreWave POS), a school-transport SaaS with live GPS (TrackiGo), a multi-agent WhatsApp platform (CoreWave WA), and games and apps published on the App Store and Google Play. Runs its own infrastructure with Docker, Coolify and Cloudflare, and builds AI agents and multi-model orchestration into the products.',
+        es: 'Fundé un estudio de software que construye y opera sus propios productos: un punto de venta multiempresa con contabilidad (CoreWave POS), un SaaS de transporte escolar con GPS en vivo (TrackiGo), una plataforma de WhatsApp multiagente (CoreWave WA) y juegos y apps publicados en App Store y Google Play. Opera su propia infraestructura con Docker, Coolify y Cloudflare, e integra agentes de IA y orquestación de modelos en los productos.',
+      } as LocalizedString,
+      tech: ['NestJS', 'Next.js', 'Flutter', 'PostgreSQL', 'Redis', 'Godot', 'Docker', 'Coolify', 'AI Agents', 'MCP'],
+    },
+    {
       role: { en: 'Senior Fullstack Engineer', es: 'Ingeniero Fullstack Senior' } as LocalizedString,
       company: 'Humano Seguros',
       period: 'Feb 2024 – Present',
@@ -599,13 +1494,24 @@ export const config = {
       tech: ['.NET Core', 'React 18', 'Angular', 'NestJS', 'Node.js', 'SQL Server', 'MongoDB', 'PostgreSQL', 'Azure Cloud', 'Docker'],
     },
     {
+      role: { en: 'Backend / Frontend / Mobile Software Engineer', es: 'Ingeniero de Software Backend / Frontend / Móvil' } as LocalizedString,
+      company: 'Caja de Ahorros de Panamá (via INSOLTECH)',
+      period: '2025 – 2026',
+      location: 'Panamá (Remoto)',
+      description: {
+        en: 'Worked on core-banking integration flows for the bank\'s new web and mobile platforms across backend, frontend and mobile. Built connections with external banks and third-party services in a single app, including Panama\'s national payment systems Yappy, Kuara and Xpress. Developed a money-transfer mobile app on a microservices architecture for reliability and scale.',
+        es: 'Trabajé en los flujos de integración con la banca central (core banking) para las nuevas plataformas web y móviles del banco, en backend, frontend y móvil. Construí conexiones con entidades bancarias externas y servicios de terceros en una misma aplicación, incluidos los sistemas de pago nacionales Yappy, Kuara y Xpress. Desarrollé una app móvil de transferencias de dinero sobre una arquitectura de microservicios.',
+      } as LocalizedString,
+      tech: ['C#', '.NET Core', 'React', 'Angular', 'Node.js', 'Flutter', 'Swift', 'Java', 'RabbitMQ', 'Couchbase', 'Docker'],
+    },
+    {
       role: { en: 'Fullstack Engineer', es: 'Ingeniero Fullstack' } as LocalizedString,
       company: 'Wepsys SRL',
       period: 'Feb 2022 – Feb 2024',
       location: 'República Dominicana (Híbrido)',
       description: {
-        en: 'Developed and maintained web apps with Angular and .NET Core. Implemented RabbitMQ messaging, BPMN.js process automation, and migrated to Microsoft services including Dynamics 365 CRM. Used Power BI for advanced analytics.',
-        es: 'Desarrollé y mantuve aplicaciones web con Angular y .NET Core. Implementé mensajería con RabbitMQ, automatización con BPMN.js y migré a servicios Microsoft incluyendo Dynamics 365 CRM. Usé Power BI para análisis avanzado.',
+        en: 'Developed and maintained web apps with Angular and .NET Core. Implemented RabbitMQ messaging between microservices and modeled and automated business processes with BPMN.js, delivering high-performance, scalable solutions.',
+        es: 'Desarrollé y mantuve aplicaciones web con Angular y .NET Core. Implementé mensajería con RabbitMQ entre microservicios y modelé y automaticé procesos de negocio con BPMN.js, con soluciones de alto rendimiento y escalables.',
       } as LocalizedString,
       tech: ['Angular', '.NET Core', 'Node.js', 'React', 'Flutter', 'Swift', 'Java', 'RabbitMQ', 'MongoDB', 'Docker'],
     },
@@ -615,24 +1521,14 @@ export const config = {
       period: 'Aug 2017 – May 2022',
       location: 'República Dominicana (Presencial)',
       description: {
-        en: 'Developed RESTful APIs as backend for web applications, improving scalability and reducing latency by 10%. Implemented Dynamics 365 CRM and Power BI solutions.',
-        es: 'Desarrollé APIs RESTful como backend para aplicaciones web, mejorando la escalabilidad y reduciendo la latencia en un 10%. Implementé soluciones de Dynamics 365 CRM y Power BI.',
+        en: 'Took part in the full migration to Microsoft services including Dynamics 365 CRM. Used Power BI for analytics and reporting and automated business processes. Built RESTful APIs as backend for web applications, improving scalability and cutting latency by 10%.',
+        es: 'Colaboré en la migración completa a servicios Microsoft, incluido Dynamics 365 CRM. Usé Power BI para analítica y reportes y automaticé procesos de negocio. Desarrollé APIs RESTful como backend de aplicaciones web, mejorando la escalabilidad y reduciendo la latencia un 10%.',
       } as LocalizedString,
       tech: ['.NET Core', 'C#', 'Azure', 'Dynamics 365 CRM', 'Power BI', 'SQL Server', 'MySQL'],
     },
   ],
 
-  testimonials: [
-    {
-      quote: {
-        en: 'Miguel delivered beyond expectations — clean code, on time, and great communication.',
-        es: 'Miguel entregó más allá de las expectativas — código limpio, a tiempo y gran comunicación.',
-      } as LocalizedString,
-      author: 'Cliente',
-      title: { en: 'CEO at Company', es: 'CEO en Empresa' } as LocalizedString,
-    },
-  ],
-
+  testimonials: [] as { quote: LocalizedString; author: string; title: LocalizedString }[],
   certifications: [
     { name: 'JavaScript Moderno', issuer: 'Udemy', year: 2022, url: '#' },
     { name: 'React.js & Next.js', issuer: 'Udemy', year: 2022, url: '#' },
@@ -648,8 +1544,8 @@ export const config = {
   ],
 
   metrics: {
-    years: 6,
-    projects: 15,
-    technologies: 20,
+    years: 9,
+    projects: 25,
+    technologies: 40,
   },
 } as const
